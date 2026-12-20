@@ -469,7 +469,7 @@ function qHTML(st,exam){
   let h=`<div class="card"><div class="prog"><div style="width:${(st.i)/n*100}%"></div></div><small>${t('qn')} ${st.i+1} ${t('of')} ${n}${exam?'':' · '+t('chap')+' '+q.ch}</small>
   <h3>${esc(L(q.q))}</h3><button class="btn alt" onclick="readQ(${st.i})">${t('listen')}</button><button class="btn alt" onclick="stopSay()">${t('stop')}</button>`;
   cur.opts.forEach((o,k)=>{let c='opt';if(!exam&&st.ans!=null){if(cur.map[k]==0)c+=' good';else if(k==st.ans)c+=' bad'}h+=`<button class="${c}" onclick="pick(${k})"><b>${'ABCD'[k]}.</b> ${esc(L(o))}</button>`});
-  if(!exam&&st.ans!=null){const ok=cur.map[st.ans]==0;h+=`<div class="why"><b>${ok?t('correct'):t('wrong')}</b> ${esc(L(q.e))}</div><button class="btn alt" onclick="readText(this.dataset.x)" data-x="${esc(L(q.e))}">${t('listen')}</button><button class="btn" onclick="nextQ()">${st.i+1<n?t('next'):t('finish')}</button>`}
+  if(!exam&&st.ans!=null){const ok=cur.map[st.ans]==0;h+=`<div class="why"><b>${ok?t('correct'):t('wrong')}</b>${ok?'':` <span class="goodt"><b>${t('rightans')}: ${'ABCD'[cur.map.indexOf(0)]}. ${esc(L(q.o[0]))}</b></span><br>`} ${esc(L(q.e))}</div><button class="btn alt" onclick="readText(this.dataset.x)" data-x="${esc(L(q.e))}">${t('listen')}</button><button class="btn" onclick="nextQ()">${st.i+1<n?t('next'):t('finish')}</button>`}
   return h+'</div>'}
 function pracHTML(filter){
   if(!prac||prac.filter!=filter||prac.ch!=S.ch)newPrac(filter);
