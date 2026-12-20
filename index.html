@@ -729,7 +729,7 @@ function centreHTML(){let h=`<div class="card"><h2>❓ ${t('helpc')}</h2><p>${S.
 
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let S={lang:0,track:null,tab:'learn',auto:false,speaking:false};
-try{const o=JSON.parse(localStorage.getItem('ss')||'{}');if(o.lang!=null)S.lang=o.lang;if(o.auto)S.auto=o.auto}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('ss')||'{}');if(o.lang!=null)S.lang=o.lang;S.auto=false}catch(e){}
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ss_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('ss_'+k,JSON.stringify(v))}catch(e){}}};
 const t=k=>UI[k][S.lang],L=o=>o[S.lang];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -746,7 +746,7 @@ function stopSay(){try{speechSynthesis.cancel()}catch(e){}}
 function readQ(i){const q=cur.items[i];say(L(q.q)+'. '+cur.opts.map((o,k)=>(S.lang?'विकल्प ':'Option ')+'ABCD'[k]+'. '+L(o)).join('. '))}
 function readText(s){say(s)}
 /* ---- navigation */
-function setLang(l){S.lang=l;sv();render()}function sv(){try{localStorage.setItem('ss',JSON.stringify({lang:S.lang,auto:S.auto}))}catch(e){}}
+function setLang(l){S.lang=l;sv();render()}function sv(){try{localStorage.setItem('ss',JSON.stringify({lang:S.lang}))}catch(e){}}
 function goHome(){stopSay();S.track=null;render()}function openTrack(k){S.track=k;S.tab='learn';prac=null;ex=null;S.ch=null;render()}function tab(x){stopSay();S.tab=x;prac=null;ex=null;S.ch=null;render()}
 function toggleAuto(v){S.auto=v;sv()}
 /* ---- practice */
